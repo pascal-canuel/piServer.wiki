@@ -63,6 +63,10 @@ https://letsencrypt.org/docs/certificates-for-localhost/
 Follow the steps described at this link:
 https://pimylifeup.com/raspberry-pi-ssl-lets-encrypt/
 
+# Now go test the configuration of your SSL web server!
+
+https://www.ssllabs.com/ssltest/
+
 # VNC
 
 If you don't want to work directly on your Raspberry Pi, you can remotely control it with VNC https://www.raspberrypi.org/documentation/remote-access/vnc/
