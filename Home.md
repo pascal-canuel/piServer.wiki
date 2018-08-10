@@ -58,6 +58,11 @@ openssl req -new -key pascalcanuel.com.key -out pascalcanuel.com.csr
 Links:   
 https://letsencrypt.org/docs/certificates-for-localhost/
 
+# Get a valid certificate for production!
+
+Follow the steps described at this link:
+https://pimylifeup.com/raspberry-pi-ssl-lets-encrypt/
+
 # VNC
 
 If you don't want to work directly on your Raspberry Pi, you can remotely control it with VNC https://www.raspberrypi.org/documentation/remote-access/vnc/
