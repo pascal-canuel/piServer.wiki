@@ -62,22 +62,3 @@ https://letsencrypt.org/docs/certificates-for-localhost/
 
 Follow the steps described at this link:
 https://pimylifeup.com/raspberry-pi-ssl-lets-encrypt/
-
-# Now go test the configuration of your SSL web server!
-
-https://www.ssllabs.com/ssltest/   
-
-![](/pictures/sslLabsFirstReport.png)
-If [Diffie-Hellman](https://weakdh.org/sysadmin.html) key exchange is not enable you will be cap at B. To get a higher result execute this
-`openssl dhparam -out dhparams.pem 2048`
-
-For nginx place this on your website config in ` /etc/nginx/sites-enabled/<YOUR_CONFIG>`
-```
-ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-DSS-AES128-GCM-SHA256:kEDH+AESGCM:ECDHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA:ECDHE-ECDSA-AES128-SHA:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA:ECDHE-ECDSA-AES256-SHA:DHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA:DHE-DSS-AES128-SHA256:DHE-RSA-AES256-SHA256:DHE-DSS-AES256-SHA:DHE-RSA-AES256-SHA:AES128-GCM-SHA256:AES256-GCM-SHA384:AES128-SHA256:AES256-SHA256:AES128-SHA:AES256-SHA:AES:CAMELLIA:DES-CBC3-SHA:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!aECDH:!EDH-DSS-DES-CBC3-SHA:!EDH-RSA-DES-CBC3-SHA:!KRB5-DES-CBC3-SHA';
-
-ssl_prefer_server_ciphers on;
-
-ssl_dhparam {path to dhparams.pem};
-```
-And don't forget to reload your configuration file `sudo nginx -s reload`
-
